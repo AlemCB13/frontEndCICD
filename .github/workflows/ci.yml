@@ -1,0 +1,34 @@
+# CI Pipeline - Ejecuta tests en cada push a developer o PR a main
+name: CI - Tests
+
+on:
+  push:
+    branches:
+      - developer
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: 🧪 Ejecutar Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar tests
+        run: npm test
+
+      - name: Verificar build
+        run: npm run build
